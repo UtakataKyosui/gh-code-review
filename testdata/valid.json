@@ -1,0 +1,19 @@
+{
+  "$schema": "gh-code-review/v1",
+  "event": "REQUEST_CHANGES",
+  "summary": "Found 2 issues:\n1. Missing null check at src/foo.go:42\n2. Unused variable at src/bar.go:10",
+  "comments": [
+    {
+      "path": "src/foo.go",
+      "line": 42,
+      "body": "This will panic if user is nil.",
+      "suggestion": "if user == nil {\n\treturn nil, ErrNotFound\n}\nreturn user.Name, nil"
+    },
+    {
+      "path": "src/bar.go",
+      "line": 10,
+      "body": "Variable declared but never used.",
+      "suggestion": "// removed unused variable"
+    }
+  ]
+}
